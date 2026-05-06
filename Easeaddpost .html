@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Easeto success add post
+  </title>
+</head>
+<style>
+header {
+            background: blue;
+             text-color:white;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            
+        }
+article{
+          background:white;
+          border-bottom:0px solid #dbdbdb;
+          padding:5px 0;
+          position:sticky;
+          top:0;
+          z-index:50;
+          text-align:center;
+}
+</style>
+<body bgcolor="black">
+  <header>
+    <img src="images (6).png"height="50"width="50">
+    <h1><center><font color="white">Add posts </font></center></h1>
+  </header>
+    <article>
+      
+      <h3><font color="blue">Drag your files and upload them to the website</font></h3>
+    </article>
+   
+  <br><br>
+ 
+  <article>
+    <p>Choose a file you want to post to upload it</p>
+    <br><br>
+    <center>
+  <input type="file" id="filePicker" accept="image/*">
+            
+            <button onclick="sendToOtherPage()">Post File</button>
+  </form>
+    </center>
+  </article>
+  <h1>
+   
+  </h1>
+ 
+  
+    <script>
+        // --- LOGIC FOR PAGE 1 (SENDER) ---
+        function sendToOtherPage() {
+            const fileInput = document.getElementById('filePicker');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Please select a file first!");
+                return;
+            }
+
+            const reader = new FileReader();
+            
+            // Convert file to Base64 string so we can store it in LocalStorage
+            reader.onload = function(e) {
+                const base64String = e.target.result;
+                localStorage.setItem('sharedFile', base64String);
+                localStorage.setItem('fileName', file.name);
+                
+                // Trigger a 'storage' event manually for this window
+                window.dispatchEvent(new Event('storage'));
+                alert("File sent to Page 2!");
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        // --- LOGIC FOR PAGE 2 (RECEIVER) ---
+        function updateViewer() {
+            const displayArea = document.getElementByfile('Easeposts.html');
+            const imageData = localStorage.getItem('sharedFile');
+            const fileName = localStorage.getItem('fileName');
+
+            if (imageData) {
+                displayArea.innerHTML = `
+                    <h3>Last Uploaded: ${fileName}</h3>
+                    <img src="${imageData}" alt="Uploaded Image">
+                `;
+            }
+        }
+
+        // Listen for changes in LocalStorage from "other pages"
+        window.addEventListener('storage', updateViewer);
+
+        // Run once on load just in case something is already there
+        updateViewer();
+    
+  
+  
+  </script>
+</body>
+</html>
